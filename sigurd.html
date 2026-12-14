@@ -7,27 +7,31 @@
   <meta name="theme-color" content="#172825">
   <title>Julegåten til Sigurd</title>
   <link rel="stylesheet" href="style.css">
+  <script src="picture.js" defer></script>
   <script src="gift.js" defer></script>
 </head>
 <body class="sigurd">
   <main>
     <header>
       <p class="greeting">God jul, Sigurd!</p>
-      <h1>Knekk koden</h1>
+      <h1>Sett sammen bildet</h1>
     </header>
     <section class="panel" aria-label="Julegåte">
       <div id="puzzle">
-        <p>Koden består av 2, 4, 6 og 8. Hvert siffer brukes én gang.</p>
-        <ul class="clues">
-          <li>2 står rett foran 6.</li>
-          <li>Første og siste siffer blir til sammen 12.</li>
-          <li>Første siffer er større enn det siste.</li>
-        </ul>
-        <details><summary>Vis et hint</summary><p>Finn de to ytterste sifrene først.</p></details>
-        <form id="guess" data-answer="8264">
-          <label for="answer">Firesifret kode</label>
-          <input id="answer" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required>
-          <button type="submit">Sjekk svar</button>
+        <p>Trykk på en brikke ved siden av den tomme ruten for å flytte den. Når bildet er ferdig, dukker koden opp.</p>
+        <div id="board" class="board" role="group" aria-label="Skyvepuslespill med fire rader og fire kolonner"></div>
+        <div id="completed-picture" class="completed-picture" role="group" aria-label="Ferdig vinterbilde" tabindex="-1" hidden>
+          <span id="picture-code" class="picture-code"></span>
+        </div>
+        <p id="puzzle-status" role="status"></p>
+        <details id="picture-preview">
+          <summary>Se hvordan bildet skal se ut</summary>
+          <div id="preview-picture" class="preview-picture" role="img" aria-label="Vintermotiv med måne, fjell, hytte og juletre"></div>
+        </details>
+        <form id="guess" data-answer="8264" hidden>
+          <label for="answer">Koden på bildet</label>
+          <input id="answer" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          <button type="submit">Sjekk koden</button>
           <p id="feedback" role="status"></p>
         </form>
       </div>

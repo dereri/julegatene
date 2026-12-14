@@ -7,28 +7,31 @@
   <meta name="theme-color" content="#172825">
   <title>Julegåten til Nicolai</title>
   <link rel="stylesheet" href="style.css">
+  <script src="picture.js" defer></script>
   <script src="gift.js" defer></script>
 </head>
 <body class="nicolai">
   <main>
     <header>
       <p class="greeting">God jul, Nicolai!</p>
-      <h1>Følg pilene</h1>
+      <h1>Sett sammen bildet</h1>
     </header>
     <section class="panel" aria-label="Julegåte">
       <div id="puzzle">
-        <p>Start på 3. Følg pilene og skriv ned tallet du lander på etter hvert trekk.</p>
-        <div class="keypad" role="group" aria-label="Talltastatur: 1, 2, 8. 9, 3, 5. 6, 7, 4.">
-          <span>1</span><span>2</span><span>8</span>
-          <span>9</span><span class="start">3</span><span>5</span>
-          <span>6</span><span>7</span><span>4</span>
+        <p>Trykk på en brikke ved siden av den tomme ruten for å flytte den. Når bildet er ferdig, dukker koden opp.</p>
+        <div id="board" class="board" role="group" aria-label="Skyvepuslespill med fire rader og fire kolonner"></div>
+        <div id="completed-picture" class="completed-picture" role="group" aria-label="Ferdig vinterbilde" tabindex="-1" hidden>
+          <span id="picture-code" class="picture-code"></span>
         </div>
-        <p class="code" aria-label="Opp, høyre, ned, ned">↑ → ↓ ↓</p>
-        <details><summary>Vis et hint</summary><p>Det første tallet i koden er 2.</p></details>
-        <form id="guess" data-answer="2854">
-          <label for="answer">Firesifret kode</label>
-          <input id="answer" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required>
-          <button type="submit">Sjekk svar</button>
+        <p id="puzzle-status" role="status"></p>
+        <details id="picture-preview">
+          <summary>Se hvordan bildet skal se ut</summary>
+          <div id="preview-picture" class="preview-picture" role="img" aria-label="Vintermotiv med måne, fjell, hytte og juletre"></div>
+        </details>
+        <form id="guess" data-answer="2854" hidden>
+          <label for="answer">Koden på bildet</label>
+          <input id="answer" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          <button type="submit">Sjekk koden</button>
           <p id="feedback" role="status"></p>
         </form>
       </div>

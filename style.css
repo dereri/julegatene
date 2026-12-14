@@ -39,28 +39,64 @@ h2 strong { color: var(--accent); }
 }
 
 .panel p { margin: 0 0 1rem; }
-.keypad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: .45rem;
-  max-width: 13rem;
-}
-.keypad span {
-  text-align: center;
-  padding: .32rem;
+.board, .completed-picture {
+  width: 100%;
+  aspect-ratio: 1;
   border: 1px solid var(--line);
-  border-radius: .45rem;
-  font-size: 1.25rem;
+  border-radius: .6rem;
+  overflow: hidden;
 }
-.keypad .start { background: var(--accent); color: #13241f; font-weight: 750; }
-.panel .code {
-  color: var(--accent);
-  font: 700 clamp(1.2rem, 6vw, 2rem) ui-monospace, monospace;
-  margin: .8rem 0;
-  letter-spacing: .09em;
+.board {
+  display: grid;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  background: #192c2b;
 }
-.alphabet { font: 1rem ui-monospace, monospace; overflow-wrap: anywhere; }
-.clues { padding-left: 1.25rem; }
+.board .tile {
+  display: block;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--art);
+  background-size: 400% 400%;
+  cursor: default;
+  touch-action: manipulation;
+}
+.board .tile.movable { cursor: pointer; }
+.board .tile:focus-visible { outline-offset: -4px; }
+.board .tile.gap { background: #0e201d; }
+.completed-picture, .preview-picture {
+  background-image: var(--art);
+  background-size: cover;
+}
+.completed-picture {
+  display: grid;
+  place-items: end center;
+  padding: 0 .5rem 7%;
+}
+.picture-code {
+  padding: .22em .5em;
+  color: #192631;
+  background: #fff0c8;
+  border: 2px solid #805d46;
+  border-radius: .25rem;
+  box-shadow: 0 .2rem .6rem #1926315e;
+  font: 800 clamp(1rem, 5vw, 1.65rem) ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+.preview-picture {
+  width: min(9rem, 100%);
+  aspect-ratio: 1;
+  margin-top: .6rem;
+  border-radius: .35rem;
+}
+.panel #puzzle-status { margin: .7rem 0; }
+#puzzle.verified {
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
 details { margin: 1rem 0; }
 details p { padding-top: .65rem; }
 summary { cursor: pointer; color: var(--accent); }

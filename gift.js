@@ -8,6 +8,9 @@ const feedback = document.querySelector("#feedback");
 const claim = document.querySelector("#claim");
 const messageField = document.querySelector("#message");
 const copyStatus = document.querySelector("#copy-status");
+const puzzle = document.querySelector("#puzzle");
+const reward = document.querySelector("#reward");
+const puzzleStatus = document.querySelector("#puzzle-status");
 
 // The Messages app accepts this single-recipient link format on current iOS versions.
 if (recipient) {
@@ -21,24 +24,43 @@ if (recipient) {
 }
 messageField.value = message;
 
+startPicture({
+  boardElement: document.querySelector("#board"),
+  completedImage: document.querySelector("#completed-picture"),
+  preview: document.querySelector("#preview-picture"),
+  status: puzzleStatus,
+  theme: themes[document.body.className],
+  onComplete() {
+    document.querySelector("#picture-code").textContent = form.dataset.answer;
+    document.querySelector("#picture-preview").hidden = true;
+    form.hidden = false;
+    document.querySelector("#completed-picture").focus();
+  },
+});
+
+function checkCode() {
+  const code = answer.value.trim().toUpperCase();
+  if (form.hidden || code !== form.dataset.answer) return false;
+  reward.hidden = false;
+  puzzle.classList.add("verified");
+  puzzleStatus.textContent = "Riktig kode!";
+  form.hidden = true;
+  document.querySelector("#unlocked").focus();
+  return true;
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (answer.value.trim().toUpperCase() !== form.dataset.answer) {
-    feedback.textContent = "Ikke helt. Prøv igjen!";
-    answer.setAttribute("aria-invalid", "true");
-    answer.focus();
-    answer.select();
-    return;
-  }
-
-  document.querySelector("#puzzle").hidden = true;
-  document.querySelector("#reward").hidden = false;
-  document.querySelector("#unlocked").focus();
+  if (checkCode()) return;
+  feedback.textContent = "Ikke helt. Sjekk koden i bildet og prøv igjen.";
+  answer.setAttribute("aria-invalid", "true");
+  answer.focus();
 });
 
 answer.addEventListener("input", () => {
   feedback.textContent = "";
   answer.removeAttribute("aria-invalid");
+  checkCode();
 });
 
 document.querySelector("#copy").addEventListener("click", async () => {
