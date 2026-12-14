@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#172825">
+  <title>Julegåten til Joachim</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gift.js" defer></script>
+</head>
+<body class="joachim">
+  <main>
+    <header>
+      <p class="greeting">God jul, Joachim!</p>
+      <h1>Dekrypter meldingen</h1>
+    </header>
+    <section class="panel" aria-label="Julegåte">
+      <div id="puzzle">
+        <p>Hver bokstav i meldingen er flyttet to plasser fram i alfabetet. Flytt dem tilbake for å finne passordet.</p>
+        <p class="code">LWNGICXG</p>
+        <p class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+        <details><summary>Vis et hint</summary><p>L blir til J, og W blir til U.</p></details>
+        <form id="guess" data-answer="JULEGAVE">
+          <label for="answer">Passord</label>
+          <input id="answer" autocapitalize="characters" spellcheck="false" autocomplete="off" required>
+          <button type="submit">Sjekk svar</button>
+          <p id="feedback" role="status"></p>
+        </form>
+      </div>
+      <div id="reward" hidden>
+        <h2 tabindex="-1" id="unlocked">Du låste opp <strong>900 kr!</strong></h2>
+        <p id="claim-help">Åpne Meldinger, skriv inn løsningen på slutten av teksten og trykk Send.</p>
+        <a id="claim" class="button">Få på noe julegave da</a>
+        <details>
+          <summary>Fikk du ikke opp hele meldingen?</summary>
+          <p id="recipient-help">Send meldingen til <span id="recipient"></span>. Legg til løsningen på slutten.</p>
+          <textarea id="message" rows="4" readonly aria-label="Meldingstekst"></textarea>
+          <button type="button" id="copy">Kopier meldingsteksten</button>
+          <p id="copy-status" role="status"></p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
