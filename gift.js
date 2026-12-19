@@ -35,9 +35,8 @@ startPicture({
       document.querySelector("#python-snippet").textContent = theme.snippet.join("\n");
       puzzleStatus.textContent = "Hva returnerer gave()? Skriv inn ordet.";
     } else {
-      document.querySelector("#picture-code").textContent = form.dataset.answer;
       document.querySelector("#picture-preview").hidden = true;
-      puzzleStatus.textContent = "Bildet er ferdig. Finn koden i bildet.";
+      puzzleStatus.textContent = "Bildet er ferdig. Løs gåten under bildet.";
     }
     form.hidden = false;
     document.querySelector("#completed-picture").focus();
@@ -60,7 +59,7 @@ form.addEventListener("submit", (event) => {
   if (checkCode()) return;
   feedback.textContent = theme.snippet
     ? "Ikke helt. Se på returverdien og prøv igjen."
-    : "Ikke helt. Sjekk koden i bildet og prøv igjen.";
+    : "Ikke helt. Tell tingene på nytt og sjekk rekkefølgen.";
   answer.setAttribute("aria-invalid", "true");
   answer.focus();
 });

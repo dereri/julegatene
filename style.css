@@ -70,11 +70,6 @@ h2 strong { color: var(--accent); }
   background-image: var(--art);
   background-size: cover;
 }
-.completed-picture {
-  display: grid;
-  place-items: end center;
-  padding: 0 .5rem 7%;
-}
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -84,16 +79,8 @@ h2 strong { color: var(--accent); }
   clip-path: inset(50%);
   white-space: pre;
 }
-.picture-code {
-  padding: .22em .5em;
-  color: #192631;
-  background: #fff0c8;
-  border: 2px solid #805d46;
-  border-radius: .25rem;
-  box-shadow: 0 .2rem .6rem #1926315e;
-  font: 800 clamp(1rem, 5vw, 1.65rem) ui-monospace, monospace;
-  letter-spacing: .12em;
-}
+.clues { padding-left: 1.4rem; }
+.clues li + li { margin-top: .32rem; }
 .preview-picture {
   width: min(9rem, 100%);
   aspect-ratio: 1;

@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#172825">
   <title>Julegåten til Nicolai</title>
-  <link rel="stylesheet" href="style.css?v=sliding-3x3">
-  <script src="picture.js?v=sliding-3x3" defer></script>
-  <script src="gift.js?v=sliding-3x3" defer></script>
+  <link rel="stylesheet" href="style.css?v=picture-riddles">
+  <script src="picture.js?v=picture-riddles" defer></script>
+  <script src="gift.js?v=picture-riddles" defer></script>
 </head>
 <body class="nicolai">
   <main>
@@ -18,19 +18,23 @@
     </header>
     <section class="panel" aria-label="Julegåte">
       <div id="puzzle">
-        <p>Trykk på en brikke ved siden av den tomme ruten for å flytte den. Når bildet er ferdig, dukker koden opp.</p>
+        <p>Trykk på en brikke ved siden av den tomme ruten for å flytte den. Sett sammen bildet for å få gåten.</p>
         <div id="board" class="board" role="group" aria-label="Skyvepuslespill med tre rader og tre kolonner"></div>
-        <div id="completed-picture" class="completed-picture" role="group" aria-label="Ferdig vinterbilde" tabindex="-1" hidden>
-          <span id="picture-code" class="picture-code"></span>
-        </div>
+        <div id="completed-picture" class="completed-picture" role="img" aria-label="Snømenn, gaver og polkagriser foran en hytte i snøen" tabindex="-1" hidden></div>
         <p id="puzzle-status" role="status"></p>
         <details id="picture-preview">
           <summary>Se hvordan bildet skal se ut</summary>
           <div id="preview-picture" class="preview-picture" role="img" aria-label="Vintermotiv med måne, fjell, hytte og juletre"></div>
         </details>
-        <form id="guess" data-answer="2854" hidden>
-          <label for="answer">Koden på bildet</label>
-          <input id="answer" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <form id="guess" data-answer="325" hidden>
+          <p>Tell hvor mange du ser av hver ting. Antallene gir koden i denne rekkefølgen.</p>
+          <ol class="clues">
+            <li>Jeg har gulrotnese og smelter når det blir varmt.</li>
+            <li>Jeg har sløyfe, og du må pakke meg opp.</li>
+            <li>Jeg er rød og hvit, smaker søtt og har krok i toppen.</li>
+          </ol>
+          <label for="answer">Tresifret kode</label>
+          <input id="answer" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off" required>
           <button type="submit">Sjekk koden</button>
           <p id="feedback" role="status"></p>
         </form>
