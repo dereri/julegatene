@@ -79,7 +79,7 @@ h2 strong { color: var(--accent); }
   clip-path: inset(50%);
   white-space: pre;
 }
-.equation, .gift-amount {
+.equation {
   color: var(--accent);
   font-size: clamp(1.05rem, 4vw, 1.4rem);
   font-weight: 750;

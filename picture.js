@@ -1,7 +1,8 @@
 const themes = {
   nicolai: { sky: "#152949", horizon: "#6688b8", glow: "#f9db88", roof: "#a84639", moonX: 410, cabinX: 102, treeX: 354, steps: 12 },
   sigurd: {
-    steps: 16,
+    steps: 30,
+    minimumDistance: 18,
     snippet: [
       'def gave():',
       '    start = "jule"',
@@ -247,26 +248,23 @@ function pictureDistance(board) {
   }, 0);
 }
 
-function shufflePicture(steps) {
+function shufflePicture(steps, minimumDistance = 6) {
   const board = [...solved];
   let gap = empty;
   let previous = -1;
-  for (let turn = 0; turn < steps || (turn < steps + 40 && pictureDistance(board) < 6); turn++) {
+  for (let turn = 0; turn < steps || pictureDistance(board) < minimumDistance; turn++) {
     const choices = neighbors(gap).filter((index) => index !== previous);
     const next = choices[Math.floor(Math.random() * choices.length)];
     swap(board, gap, next);
     previous = gap;
     gap = next;
   }
-  if (gap === empty && pictureDistance(board) === 0) {
-    swap(board, gap, neighbors(gap)[0]);
-  }
   return board;
 }
 
 function startPicture({ boardElement, completedImage, preview, onComplete, theme }) {
   const art = drawPicture(theme);
-  const board = shufflePicture(theme.steps);
+  const board = shufflePicture(theme.steps, theme.minimumDistance);
   boardElement.style.setProperty("--art", art);
   completedImage.style.setProperty("--art", art);
   preview?.style.setProperty("--art", art);
