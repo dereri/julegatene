@@ -1,13 +1,21 @@
 const themes = {
-  nicolai: { sky: "#152949", horizon: "#6688b8", glow: "#f9db88", roof: "#a84639", moonX: 410, cabinX: 102, treeX: 354, steps: 20 },
-  sigurd: { sky: "#1e2347", horizon: "#7f6aa5", glow: "#8ef6c5", roof: "#5d497b", moonX: 120, cabinX: 281, treeX: 123, steps: 28 },
-  joachim: { sky: "#292344", horizon: "#af6b83", glow: "#ffc490", roof: "#853e59", moonX: 350, cabinX: 172, treeX: 385, steps: 24 },
+  nicolai: { sky: "#152949", horizon: "#6688b8", glow: "#f9db88", roof: "#a84639", moonX: 410, cabinX: 102, treeX: 354, steps: 12 },
+  sigurd: {
+    steps: 16,
+    snippet: ['def gave():', '    tekst = "JULE" + "BRUS"', '    return tekst.lower()', 'gave()'],
+  },
+  joachim: { sky: "#292344", horizon: "#af6b83", glow: "#ffc490", roof: "#853e59", moonX: 350, cabinX: 172, treeX: 385, steps: 14 },
 };
 
 function drawPicture(theme) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 512;
   const ctx = canvas.getContext("2d");
+
+  if (theme.snippet) {
+    drawSnippet(ctx, theme.snippet);
+    return 'url("' + canvas.toDataURL() + '")';
+  }
 
   function shape(points, color) {
     ctx.fillStyle = color;
@@ -102,7 +110,26 @@ function drawPicture(theme) {
   return 'url("' + canvas.toDataURL() + '")';
 }
 
-const width = 4;
+function drawSnippet(ctx, snippet) {
+  const accent = ["#9be3ad", "#ffcb91", "#d9b8ff", "#9bdcf8"];
+  const rowColors = ["#203e36", "#413528", "#3b3051", "#244251"];
+  ctx.fillStyle = "#182634";
+  ctx.fillRect(0, 0, 512, 512);
+
+  snippet.forEach((line, index) => {
+    const top = 29 + index * 119;
+    ctx.fillStyle = rowColors[index];
+    ctx.fillRect(10, top, 492, 99);
+    ctx.fillStyle = accent[index];
+    ctx.fillRect(10, top, 5, 99);
+    ctx.font = "600 21px monospace";
+    ctx.fillText(String(index + 1), 28, top + 60);
+    ctx.font = "600 27px monospace";
+    ctx.fillText(line, 58, top + 60, 425);
+  });
+}
+
+const width = 3;
 const empty = width * width - 1;
 const solved = Array.from({length: empty + 1}, (_, index) => index);
 
@@ -133,7 +160,7 @@ function shufflePicture(steps) {
   const board = [...solved];
   let gap = empty;
   let previous = -1;
-  for (let turn = 0; turn < steps || (turn < steps + 40 && pictureDistance(board) < 10); turn++) {
+  for (let turn = 0; turn < steps || (turn < steps + 40 && pictureDistance(board) < 6); turn++) {
     const choices = neighbors(gap).filter((index) => index !== previous);
     const next = choices[Math.floor(Math.random() * choices.length)];
     swap(board, gap, next);
@@ -146,12 +173,12 @@ function shufflePicture(steps) {
   return board;
 }
 
-function startPicture({ boardElement, completedImage, preview, status, onComplete, theme }) {
+function startPicture({ boardElement, completedImage, preview, onComplete, theme }) {
   const art = drawPicture(theme);
   const board = shufflePicture(theme.steps);
   boardElement.style.setProperty("--art", art);
   completedImage.style.setProperty("--art", art);
-  preview.style.setProperty("--art", art);
+  preview?.style.setProperty("--art", art);
 
   const tiles = board.map((_, index) => {
     const button = document.createElement("button");
@@ -161,6 +188,9 @@ function startPicture({ boardElement, completedImage, preview, status, onComplet
     boardElement.append(button);
     return button;
   });
+
+  boardElement.style.setProperty("--board-width", width);
+  boardElement.style.setProperty("--tile-scale", width * 100 + "%");
 
   function render() {
     const gap = board.indexOf(empty);
@@ -191,7 +221,6 @@ function startPicture({ boardElement, completedImage, preview, status, onComplet
     if (board.every((tile, position) => tile === solved[position])) {
       boardElement.hidden = true;
       completedImage.hidden = false;
-      status.textContent = "Bildet er ferdig. Finn koden i bildet.";
       onComplete();
       return;
     }

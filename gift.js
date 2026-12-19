@@ -11,6 +11,7 @@ const copyStatus = document.querySelector("#copy-status");
 const puzzle = document.querySelector("#puzzle");
 const reward = document.querySelector("#reward");
 const puzzleStatus = document.querySelector("#puzzle-status");
+const theme = themes[document.body.className];
 
 // The Messages app accepts this single-recipient link format on current iOS versions.
 if (recipient) {
@@ -28,11 +29,16 @@ startPicture({
   boardElement: document.querySelector("#board"),
   completedImage: document.querySelector("#completed-picture"),
   preview: document.querySelector("#preview-picture"),
-  status: puzzleStatus,
-  theme: themes[document.body.className],
+  theme,
   onComplete() {
-    document.querySelector("#picture-code").textContent = form.dataset.answer;
-    document.querySelector("#picture-preview").hidden = true;
+    if (theme.snippet) {
+      document.querySelector("#python-snippet").textContent = theme.snippet.join("\n");
+      puzzleStatus.textContent = "Hva returnerer gave()? Skriv inn ordet.";
+    } else {
+      document.querySelector("#picture-code").textContent = form.dataset.answer;
+      document.querySelector("#picture-preview").hidden = true;
+      puzzleStatus.textContent = "Bildet er ferdig. Finn koden i bildet.";
+    }
     form.hidden = false;
     document.querySelector("#completed-picture").focus();
   },
@@ -52,7 +58,9 @@ function checkCode() {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (checkCode()) return;
-  feedback.textContent = "Ikke helt. Sjekk koden i bildet og prøv igjen.";
+  feedback.textContent = theme.snippet
+    ? "Ikke helt. Se på returverdien og prøv igjen."
+    : "Ikke helt. Sjekk koden i bildet og prøv igjen.";
   answer.setAttribute("aria-invalid", "true");
   answer.focus();
 });
