@@ -1,6 +1,6 @@
 const cardNumber = new URLSearchParams(window.location.hash.slice(1)).get("til");
 const recipient = /^47[0-9]{8}$/.test(cardNumber ?? "") ? "+" + cardNumber : null;
-const message = "Jeg er en smarting og løste oppgave. Nå er det på tide med gave! Løsningen var: ";
+const messagePrefix = "Jeg er en smarting og løste oppgave. Nå er det på tide med gave! Løsningen var: ";
 
 const form = document.querySelector("#guess");
 const answer = document.querySelector("#answer");
@@ -13,9 +13,7 @@ const reward = document.querySelector("#reward");
 const puzzleStatus = document.querySelector("#puzzle-status");
 const theme = themes[document.body.className];
 
-// The Messages app accepts this single-recipient link format on current iOS versions.
 if (recipient) {
-  claim.href = "sms://" + recipient + ";?&body=" + encodeURIComponent(message);
   document.querySelector("#recipient").textContent = recipient;
 } else {
   claim.hidden = true;
@@ -23,7 +21,6 @@ if (recipient) {
     "Skann QR-koden på julekortet for å åpne meldingen med riktig mottaker.";
   document.querySelector("#recipient-help").hidden = true;
 }
-messageField.value = message;
 
 startPicture({
   boardElement: document.querySelector("#board"),
@@ -46,6 +43,12 @@ startPicture({
 function checkCode() {
   const code = answer.value.trim().toUpperCase();
   if (form.hidden || code !== form.dataset.answer) return false;
+  const message = messagePrefix + code.toLowerCase();
+  messageField.value = message;
+  if (recipient) {
+    // The Messages app accepts this single-recipient link format on current iOS versions.
+    claim.href = "sms://" + recipient + ";?&body=" + encodeURIComponent(message);
+  }
   reward.hidden = false;
   puzzle.classList.add("verified");
   puzzleStatus.textContent = "Riktig kode!";
@@ -59,7 +62,7 @@ form.addEventListener("submit", (event) => {
   if (checkCode()) return;
   feedback.textContent = theme.snippet
     ? "Ikke helt. Se på returverdien og prøv igjen."
-    : "Ikke helt. Tell tingene på nytt og sjekk rekkefølgen.";
+    : "Ikke helt. Sjekk antallene og regn ut gangestykket først.";
   answer.setAttribute("aria-invalid", "true");
   answer.focus();
 });
@@ -72,7 +75,7 @@ answer.addEventListener("input", () => {
 
 document.querySelector("#copy").addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(message);
+    await navigator.clipboard.writeText(messageField.value);
     copyStatus.textContent = "Meldingsteksten er kopiert.";
   } catch {
     messageField.focus();

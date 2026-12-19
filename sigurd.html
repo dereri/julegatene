@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#172825">
   <title>Julegåten til Sigurd</title>
-  <link rel="stylesheet" href="style.css?v=picture-riddles">
+  <link rel="stylesheet" href="style.css?v=equation-riddles">
   <script src="picture.js?v=picture-riddles" defer></script>
-  <script src="gift.js?v=picture-riddles" defer></script>
+  <script src="gift.js?v=equation-riddles" defer></script>
 </head>
 <body class="sigurd">
   <main>
@@ -32,12 +32,13 @@
         </form>
       </div>
       <div id="reward" hidden>
-        <h2 tabindex="-1" id="unlocked">Du låste opp <strong>600 kr!</strong></h2>
-        <p id="claim-help">Åpne Meldinger, skriv inn løsningen på slutten av teksten og trykk Send.</p>
+        <h2 tabindex="-1" id="unlocked">Hohoho! Du låste opp julegaven</h2>
+        <p class="gift-amount">600 kr</p>
+        <p id="claim-help">Åpne Meldinger og send meldingen med løsningen.</p>
         <a id="claim" class="button">Få på noe julegave da</a>
         <details>
           <summary>Fikk du ikke opp hele meldingen?</summary>
-          <p id="recipient-help">Send meldingen til <span id="recipient"></span>. Legg til løsningen på slutten.</p>
+          <p id="recipient-help">Kopier meldingen og send den til <span id="recipient"></span>.</p>
           <textarea id="message" rows="4" readonly aria-label="Meldingstekst"></textarea>
           <button type="button" id="copy">Kopier meldingsteksten</button>
           <p id="copy-status" role="status"></p>

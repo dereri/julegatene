@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#172825">
   <title>Julegåten til Nicolai</title>
-  <link rel="stylesheet" href="style.css?v=picture-riddles">
+  <link rel="stylesheet" href="style.css?v=equation-riddles">
   <script src="picture.js?v=picture-riddles" defer></script>
-  <script src="gift.js?v=picture-riddles" defer></script>
+  <script src="gift.js?v=equation-riddles" defer></script>
 </head>
 <body class="nicolai">
   <main>
@@ -26,26 +26,23 @@
           <summary>Se hvordan bildet skal se ut</summary>
           <div id="preview-picture" class="preview-picture" role="img" aria-label="Vintermotiv med måne, fjell, hytte og juletre"></div>
         </details>
-        <form id="guess" data-answer="325" hidden>
-          <p>Tell hvor mange du ser av hver ting. Antallene gir koden i denne rekkefølgen.</p>
-          <ol class="clues">
-            <li>Jeg har gulrotnese og smelter når det blir varmt.</li>
-            <li>Jeg har sløyfe, og du må pakke meg opp.</li>
-            <li>Jeg er rød og hvit, smaker søtt og har krok i toppen.</li>
-          </ol>
-          <label for="answer">Tresifret kode</label>
-          <input id="answer" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off" required>
+        <form id="guess" data-answer="13" hidden>
+          <p>Tell hvor mange du ser av hver ting i bildet. Regn ut stykket, så har du koden.</p>
+          <p class="equation">Snømenn + gaver × polkagriser</p>
+          <label for="answer">Svaret</label>
+          <input id="answer" inputmode="numeric" pattern="[0-9]+" autocomplete="off" required>
           <button type="submit">Sjekk koden</button>
           <p id="feedback" role="status"></p>
         </form>
       </div>
       <div id="reward" hidden>
-        <h2 tabindex="-1" id="unlocked">Du låste opp <strong>600 kr!</strong></h2>
-        <p id="claim-help">Åpne Meldinger, skriv inn løsningen på slutten av teksten og trykk Send.</p>
+        <h2 tabindex="-1" id="unlocked">Hohoho! Du låste opp julegaven</h2>
+        <p class="gift-amount">600 kr</p>
+        <p id="claim-help">Åpne Meldinger og send meldingen med løsningen.</p>
         <a id="claim" class="button">Få på noe julegave da</a>
         <details>
           <summary>Fikk du ikke opp hele meldingen?</summary>
-          <p id="recipient-help">Send meldingen til <span id="recipient"></span>. Legg til løsningen på slutten.</p>
+          <p id="recipient-help">Kopier meldingen og send den til <span id="recipient"></span>.</p>
           <textarea id="message" rows="4" readonly aria-label="Meldingstekst"></textarea>
           <button type="button" id="copy">Kopier meldingsteksten</button>
           <p id="copy-status" role="status"></p>

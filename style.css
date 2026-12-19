@@ -79,8 +79,11 @@ h2 strong { color: var(--accent); }
   clip-path: inset(50%);
   white-space: pre;
 }
-.clues { padding-left: 1.4rem; }
-.clues li + li { margin-top: .32rem; }
+.equation, .gift-amount {
+  color: var(--accent);
+  font-size: clamp(1.05rem, 4vw, 1.4rem);
+  font-weight: 750;
+}
 .preview-picture {
   width: min(9rem, 100%);
   aspect-ratio: 1;
