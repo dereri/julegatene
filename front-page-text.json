@@ -1,22 +1,22 @@
 {
   "nicolai": {
-    "title": "Julegåten til Nicolai",
+    "title": "Julegåte for Nicolai",
     "greeting": "God jul, Nicolai!",
     "heading": "Sett sammen bildet",
-    "instructions": "Trykk på en brikke ved siden av den tomme ruten for å flytte den. Sett sammen bildet for å få gåten.",
+    "instructions": "Du må jobbe litt for julegaven i år også. Først må du løse oppgaven nedenfor, og sette sammen bildet for å få neste gåte.",
     "preview": "Se hvordan bildet skal se ut"
   },
   "sigurd": {
-    "title": "Julegåten til Sigurd",
+    "title": "Julegåte for Sigurd",
     "greeting": "God jul, Sigurd!",
-    "heading": "Sett sammen Python-koden",
-    "instructions": "Trykk på en brikke ved siden av den tomme ruten for å flytte den. Når koden er satt sammen, finn ut hva funksjonen returnerer."
+    "heading": "Løs Python-funksjonen",
+    "instructions": "Nå som du har blitt Python GOAT, må du bruke litt av det du har lært for å løse julegavegåten. Færst må du sette sammen bildet"
   },
   "joachim": {
-    "title": "Julegåten til Joachim",
-    "greeting": "God jul og gratulerer med dagen, Joachim!",
+    "title": "Julegåte for Joachim",
+    "greeting": "God jul og veeeledig forsinket gratulerer med dagen, Joachim!",
     "heading": "Sett sammen bildet",
-    "instructions": "Trykk på en brikke ved siden av den tomme ruten for å flytte den. Sett sammen bildet for å få gåten.",
+    "instructions": "Du må jobbe litt for julegaven i år også. Først må du løse oppgaven nedenfor, og sette sammen bildet for å få neste gåte.",
     "preview": "Se hvordan bildet skal se ut"
   }
 }
