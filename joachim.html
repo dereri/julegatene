@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#172825">
-  <title>Julegåten til Joachim</title>
+  <title data-front-text="title">Julegåten til Joachim</title>
   <link rel="stylesheet" href="style.css?v=gift-screen">
   <script src="picture.js?v=harder-shuffle" defer></script>
   <script src="gift.js?v=equation-riddles" defer></script>
+  <script src="front-page.js" defer></script>
 </head>
 <body class="joachim">
   <main>
     <header>
-      <p class="greeting">God jul og gratulerer med dagen, Joachim!</p>
-      <h1>Sett sammen bildet</h1>
+      <p class="greeting" data-front-text="greeting">God jul og gratulerer med dagen, Joachim!</p>
+      <h1 data-front-text="heading">Sett sammen bildet</h1>
     </header>
     <section class="panel" aria-label="Julegåte">
       <div id="puzzle">
-        <p>Trykk på en brikke ved siden av den tomme ruten for å flytte den. Sett sammen bildet for å få gåten.</p>
+        <p data-front-text="instructions">Trykk på en brikke ved siden av den tomme ruten for å flytte den. Sett sammen bildet for å få gåten.</p>
         <div id="board" class="board" role="group" aria-label="Skyvepuslespill med tre rader og tre kolonner"></div>
         <div id="completed-picture" class="completed-picture" role="img" aria-label="Peis med levende lys, julestrømper og gaver" tabindex="-1" hidden></div>
         <p id="puzzle-status" role="status"></p>
         <details id="picture-preview">
-          <summary>Se hvordan bildet skal se ut</summary>
+          <summary data-front-text="preview">Se hvordan bildet skal se ut</summary>
           <div id="preview-picture" class="preview-picture" role="img" aria-label="Peis med levende lys, julestrømper og gaver"></div>
         </details>
         <form id="guess" data-answer="19" hidden>

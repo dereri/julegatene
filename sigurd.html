@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#172825">
-  <title>Julegåten til Sigurd</title>
+  <title data-front-text="title">Julegåten til Sigurd</title>
   <link rel="stylesheet" href="style.css?v=gift-screen">
   <script src="picture.js?v=harder-shuffle" defer></script>
   <script src="gift.js?v=equation-riddles" defer></script>
+  <script src="front-page.js" defer></script>
 </head>
 <body class="sigurd">
   <main>
     <header>
-      <p class="greeting">God jul, Sigurd!</p>
-      <h1>Sett sammen Python-koden</h1>
+      <p class="greeting" data-front-text="greeting">God jul, Sigurd!</p>
+      <h1 data-front-text="heading">Sett sammen Python-koden</h1>
     </header>
     <section class="panel" aria-label="Julegåte">
       <div id="puzzle">
-        <p>Trykk på en brikke ved siden av den tomme ruten for å flytte den. Når koden er satt sammen, finn ut hva funksjonen returnerer.</p>
+        <p data-front-text="instructions">Trykk på en brikke ved siden av den tomme ruten for å flytte den. Når koden er satt sammen, finn ut hva funksjonen returnerer.</p>
         <div id="board" class="board" role="group" aria-label="Skyvepuslespill med tre rader og tre kolonner"></div>
         <div id="completed-picture" class="completed-picture" role="group" aria-label="Ferdig Python-kode" tabindex="-1" hidden>
           <pre id="python-snippet" class="visually-hidden"></pre>

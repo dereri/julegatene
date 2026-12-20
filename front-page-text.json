@@ -1,0 +1,22 @@
+{
+  "nicolai": {
+    "title": "Julegåten til Nicolai",
+    "greeting": "God jul, Nicolai!",
+    "heading": "Sett sammen bildet",
+    "instructions": "Trykk på en brikke ved siden av den tomme ruten for å flytte den. Sett sammen bildet for å få gåten.",
+    "preview": "Se hvordan bildet skal se ut"
+  },
+  "sigurd": {
+    "title": "Julegåten til Sigurd",
+    "greeting": "God jul, Sigurd!",
+    "heading": "Sett sammen Python-koden",
+    "instructions": "Trykk på en brikke ved siden av den tomme ruten for å flytte den. Når koden er satt sammen, finn ut hva funksjonen returnerer."
+  },
+  "joachim": {
+    "title": "Julegåten til Joachim",
+    "greeting": "God jul og gratulerer med dagen, Joachim!",
+    "heading": "Sett sammen bildet",
+    "instructions": "Trykk på en brikke ved siden av den tomme ruten for å flytte den. Sett sammen bildet for å få gåten.",
+    "preview": "Se hvordan bildet skal se ut"
+  }
+}
